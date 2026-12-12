@@ -25,7 +25,7 @@ RUN echo "deb [signed-by=/usr/share/keyrings/oneapi-archive-keyring.gpg] https:/
 RUN apt update -y --fix-missing
 RUN apt install -y intel-oneapi-toolkit
 RUN echo "[ -f \"/opt/intel/oneapi/setvars.sh\" ] && . /opt/intel/oneapi/setvars.sh" >> /etc/profile
-RUN SUDO_FORCE_REMOVE=yes apt purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false
+RUN SUDO_FORCE_REMOVE=yes apt purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false '*-dev'
 RUN rm -rf /var/lib/apt/lists/*
 #ENTRYPOINT ["bash"]
 CMD ["/bin/bash"]
